@@ -33,7 +33,7 @@ Click a `RUN:` gutter icon, right-click an MLIR file or folder and choose Run, o
 
 The first command of each directive must name a CMake executable target. **Build MLIR test tools** resolves all required targets using the selected CLion CMake profile and builds each distinct target once before running any test. Downstream commands that name CMake targets are also built and run from their resolved executable paths; other downstream tools must be available on PATH. A target missing from the selected profile is reported as an error instead of using a different profile. A failed or cancelled build prevents test execution.
 
-Supported syntax includes `%s` (the current file, including paths with spaces), `%%` (a literal percent), quoted/escaped arguments, pipelines, multiple directives, and backslash continuations onto the next `// RUN:` line. Files are executed directly without a shell. Unsupported substitutions, shell operators/expansions, and lit conditional directives produce a diagnostic rather than an incorrect test result.
+Supported syntax includes `%s` (the current file, including paths with spaces), `%%` (a literal percent), quoted/escaped arguments, pipelines, multiple directives, and backslash continuations onto the next `// RUN:` line. Files are executed directly without a shell. Literal lit substitutions such as `config.substitutions.insert(0, ("%my-pipeline-opt", "mlir-opt -my-pipeline"))` are read from `lit.local.cfg` and `lit.cfg.py` files between the test and its suite root (the closest file wins); they are parsed as text, not executed. Unsupported substitutions, shell operators/expansions, and lit conditional directives produce a diagnostic rather than an incorrect test result.
 
 ```mlir
 // RUN: mlir-opt %s --canonicalize \
