@@ -35,6 +35,8 @@ The first command of each directive must name a CMake executable target. **Build
 
 Supported syntax includes `%s` (the current file, including paths with spaces), `%%` (a literal percent), quoted/escaped arguments, pipelines, multiple directives, and backslash continuations onto the next `// RUN:` line. Files are executed directly without a shell. Unsupported substitutions, shell operators/expansions, and lit conditional directives produce a diagnostic rather than an incorrect test result.
 
+The MLIR run configuration has an **Environment variables** field (and an "include system environment variables" toggle) applied to every process in the pipeline, e.g. to put a virtualenv's `bin` directory with `filecheck` on `PATH`. The field replaces `PATH` rather than expanding `$PATH`, so list the full path.
+
 ```mlir
 // RUN: mlir-opt %s --canonicalize \
 // RUN:   | FileCheck %s --check-prefix=CANONICAL
