@@ -16,8 +16,8 @@ class MLIRCMakePlanTest : BasePlatformTestCase() {
     private fun target(name: String, vararg profiles: String): CMakeTarget = CMakeTarget("project", name, "", profiles.mapIndexed { id, profile ->
         val dir = File("/tmp/mlir build/$profile")
         CMakeConfiguration(id, profile, "Debug", dir, dir, emptyMap(), emptyList(), emptyMap(), File(dir, name), dir,
-            CMakeConfiguration.TargetType.EXECUTABLE, CMakeConfiguration.Generator(CMakeGeneratorSpec.NONE, true),
-            CMakeConfiguration.MacroContext("", "", ""), false)
+            CMakeConfiguration.TargetType.EXECUTABLE, CMakeConfiguration.Generator(CMakeGeneratorSpec.NONE),
+            CMakeConfiguration.MacroContext("", "", ""), false, false)
     })
 
     fun testSelectedProfileIsUsedForEveryToolWithoutFallback() {

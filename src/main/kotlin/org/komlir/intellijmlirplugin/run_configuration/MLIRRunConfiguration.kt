@@ -31,7 +31,7 @@ class MLIRRunConfiguration(
     project: Project,
     factory: ConfigurationFactory,
     name: String
-): CMakeAppRunConfiguration(project, factory, name) {
+): CMakeAppRunConfiguration(project, factory, name), MLIRRunProfile {
 
     var file: String? = null
     var showAllProcessesOutput: Boolean = false

@@ -63,7 +63,7 @@ class MLIRSyntaxHighlighter : SyntaxHighlighterBase() {
 
     override fun getHighlightingLexer(): Lexer = MLIRLexer()
 
-    override fun getTokenHighlights(tokenType: IElementType?): Array<TextAttributesKey> {
+    override fun getTokenHighlights(tokenType: IElementType): Array<TextAttributesKey> {
         return when (tokenType) {
             MLIRTokenTypes.IDENTIFIER -> arrayOf(IDENTIFIER)
             MLIRTokenTypes.STRING_LITERAL -> arrayOf(STRING)
