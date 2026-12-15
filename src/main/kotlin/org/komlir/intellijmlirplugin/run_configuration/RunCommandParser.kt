@@ -24,10 +24,11 @@ object RunCommandParser {
         val fileText = element.containingFile.text
         return parseComments(comments.map {
             (fileText.take(it.textOffset).count { c -> c == '\n' } + 1) to it.text
-        }, filename)
+        }, filename, LitSubstitutions.forFile(filename))
     }
 
-    internal fun parseComments(comments: List<Pair<Int, String>>, filename: String): TestFile {
+    internal fun parseComments(comments: List<Pair<Int, String>>, filename: String,
+                               substitutions: List<Pair<String, String>> = emptyList()): TestFile {
         val pipelines = mutableListOf<Pipeline>()
         var pending = ""
         var startLine = 0
@@ -50,7 +51,7 @@ object RunCommandParser {
                 continue
             }
             try {
-                pipelines += Pipeline(tokenize(combined, filename), startLine, combined)
+                pipelines += Pipeline(tokenize(LitSubstitutions.expand(combined, substitutions), filename), startLine, combined)
             } catch (e: ParseException) {
                 throw ParseException("Line $startLine: ${e.message}")
             }

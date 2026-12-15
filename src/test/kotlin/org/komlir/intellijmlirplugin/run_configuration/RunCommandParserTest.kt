@@ -48,4 +48,20 @@ class RunCommandParserTest : TestCase() {
             catch (_: RunCommandParser.ParseException) { }
         }
     }
+
+    fun testLitSubstitutionsFromConfigText() {
+        val cfg = """
+            # config.substitutions.insert(0, ("%ignored", "x"))
+            config.substitutions.insert(0, ("%e2e-opt", "qm-opt -main-pipeline"))
+            config.substitutions.append(('%tool', 'other-tool'))
+        """.trimIndent()
+        val subs = LitSubstitutions.parse(cfg)
+        assertEquals(listOf("%e2e-opt" to "qm-opt -main-pipeline", "%tool" to "other-tool"), subs)
+        val test = RunCommandParser.parseComments(
+            listOf(1 to "// RUN: %e2e-opt -split-input-file %s | filecheck %s '%%e2e-opt'"), "/tmp/t.mlir", subs)
+        val commands = test.pipelines.single().commands
+        assertEquals("qm-opt", commands[0].executable)
+        assertEquals(listOf("-main-pipeline", "-split-input-file", "/tmp/t.mlir"), commands[0].arguments)
+        assertEquals(listOf("/tmp/t.mlir", "%e2e-opt"), commands[1].arguments)
+    }
 }
