@@ -19,7 +19,7 @@ Paths can be absolute or relative to the project directory. Arguments, working d
 
 For CMake targets, **Build target before starting the server** optionally builds the selected target through CLion's Build window. **Build and restart** rebuilds the target and reloads open documents; use it after changing dialect definitions or verifiers. **Restart server** applies settings and restarts the process (and builds when build-before-start is enabled). CMake reloads also invalidate the server configuration. Failed preparation is reported through a notification and the settings status; correct the settings and restart to retry. The native Language Services widget shows running server status.
 
-This integration currently supports local toolchains. It requires an IDE with JetBrains' LSP module; CMake target selection additionally requires CLion's CMake support. Diagnostics validate the document, including deliberately invalid IR in negative tests; they do not execute `RUN` or FileCheck directives. The LSP API integration is built and tested against CLion 2026.1; other IDE versions need compatibility verification.
+This integration currently supports local toolchains. It requires an IDE with JetBrains' LSP module; CMake target selection additionally requires CLion's CMake support. Diagnostics validate the document, including deliberately invalid IR in negative tests; they do not execute `RUN` or FileCheck directives. The LSP API integration is built and tested against CLion 2026.3; other IDE versions need compatibility verification.
 
 ### CLion Extras
 - Adds run configs, play icons, and auto-generated execution setups for MLIR `RUN` directives (e.g., `// RUN: mlir-opt %s | filecheck %s`)

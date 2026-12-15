@@ -248,7 +248,9 @@ class MLIRExecutionTest : BasePlatformTestCase() {
                 val environment = ExecutionEnvironmentBuilder.create(project, executor, configuration).build()
                 val rerun = properties.createRerunFailedTestsAction(console).getRunProfileTestAccessor(environment)
                 assertTrue(rerun is CidrRunProfile)
-                assertTrue(environment.runner.canRun(executor.id, rerun!!))
+                // The rerun action builds its own environment, so the runner is chosen for the rerun profile itself.
+                assertTrue(com.intellij.execution.runners.ProgramRunner.getRunner(executor.id, rerun!!) is MLIRRunner)
+                assertTrue(environment.runner is MLIRRunner)
             }
         } finally {
             java.nio.file.Files.deleteIfExists(source)

@@ -39,7 +39,7 @@ class MLIRTestConsoleProperties(
                 }.toSet()
                 val rerun = configuration.clone() as MLIRRunConfiguration
                 rerun.selectedTestPaths = paths
-                return object : MyRunProfile(rerun), CidrRunProfile {
+                return object : MyRunProfile(rerun), CidrRunProfile, MLIRRunProfile {
                     override fun getModules(): Array<Module> = emptyArray()
                     override fun getState(executor: Executor, environment: ExecutionEnvironment) =
                         rerun.getState(executor, environment)
